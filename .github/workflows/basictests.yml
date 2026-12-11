@@ -1,0 +1,17 @@
+name: Validation Tests
+on:
+  push:
+    branches:
+      - main
+jobs:
+  basic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validation Tests
+        run: |
+          s=validate-data.sh
+          test "$(bash "$s" 'John Smith' 0831122334)" = PASS
+          test "$(bash "$s" abcdefghijklmn \
+            0831122334)" = FAIL
+          test "$(bash "$s" 'John Smith' 08311223344)" = FAIL
